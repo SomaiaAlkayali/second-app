@@ -1,8 +1,7 @@
 import './App.css'
 import './theme.css'
-
-
 import { useState } from 'react';
+import { FaSun, FaMoon  } from "react-icons/fa";
 function App() {
 const [feild , setFeild] = useState("React");
 const [Level, setLevel] = useState("senior");
@@ -26,8 +25,16 @@ const [theme, setTheme] = useState();
     <div> <button  onClick={() => { setTheme("dark")}} style={{marginRight:"20px" } }>Dark</button>
       <button onClick={() => { setTheme("light")}} style={{marginRight:"20px"}}>light</button>
        <button onClick={() => {setTheme("pink")}}>pank</button></div>
+       <div>
+           <button onClick={() => { setTheme(theme==="dark"?"light":"dark")}}
+           style={{marginTop:"30px"}}>
+            {theme==="dark"?<FaMoon />: <FaSun />}
+            </button>
+          
+       </div>
     </div>
   )
 }
 
 export default App
+        
