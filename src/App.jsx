@@ -2,6 +2,7 @@ import './App.css'
 import './theme.css'
 import { useReducer } from 'react';
 import { FaSun, FaMoon  } from "react-icons/fa";
+import { Link } from 'react-router-dom';
 const initialData = {feild:"React.js", level:"Senior" ,Count:0,theme:"light"}
 const reducer = (state, action) => {
    switch (action.type) {
@@ -63,6 +64,7 @@ const [Data, dispatch] = useReducer(reducer,initialData );
            </button>
           
        </div>
+       <button style={{marginTop:"30px"}}> <Link to="/Home">Go to Home</Link></button>
     </div>
   )
 }
