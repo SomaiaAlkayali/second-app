@@ -1,35 +1,49 @@
 import './App.css'
 import './theme.css'
-import { useState } from 'react';
+import { useReducer } from 'react';
 import { FaSun, FaMoon  } from "react-icons/fa";
+const initialData = {feild:"React.js", level:"Senior" ,Count:0,theme:"light"}
+const reducer = (state, action) => {
+   switch (action.type) {
+     case "CHANGE_FETLD":
+       return { ...state,feild:action .newValue };
+         
+      
+    default:
+     return state;
+ }
+};
+
 function App() {
-const [feild , setFeild] = useState("React");
-const [Level, setLevel] = useState("senior");
- const [Number, setNumber] = useState(0 );
-const [theme, setTheme] = useState();
+const [Data, dispatch] = useReducer(reducer,initialData );
+
   return (
-    <div className= {`App ${theme}`}>
+    <div className= {`App  `}>
      
-      <h1>My feild is{feild}</h1>
-     <button onClick={() => setFeild("Anguler")}>change feild</button>
+      <h1>My feild is{Data.feild} </h1>
+     <button onClick={() => { 
+      dispatch({ type: "CHANGE_FETLD", newValue:"Anguler" });
+  
+      
+     }}>change feild</button>
      <br />
        <br />
-     <h1 > I am a {Level} </h1>
-     <button onClick={() => {setLevel("junior")}}> Change Level</button>
-     <br />
-     <br />
-     <h1>Counter {Number}</h1>
-     <button onClick={() => {setNumber(Number+1)}}> change Number</button>
+     <h1 > I am a {Data.level} </h1>
+     <button > Change Level</button>
+     <br /> 
+     <br />    
+     <h1>Counter </h1>
+     <button > change Number{Data.Count}</button>
       <br />
      <br />
-    <div> <button  onClick={() => { setTheme("dark")}} style={{marginRight:"20px" } }>Dark</button>
-      <button onClick={() => { setTheme("light")}} style={{marginRight:"20px"}}>light</button>
-       <button onClick={() => {setTheme("pink")}}>pank</button></div>
+    <div> <button  style={{marginRight:"20px" } }>Dark</button>
+      <button  style={{marginRight:"20px"}}>light</button>
+       <button >pank</button></div>
        <div>
-           <button onClick={() => { setTheme(theme==="dark"?"light":"dark")}}
+           <button 
            style={{marginTop:"30px"}}>
-            {theme==="dark"?<FaMoon />: <FaSun />}
-            </button>
+            <FaMoon /> <FaSun />
+           </button>
           
        </div>
     </div>
